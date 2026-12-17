@@ -42,3 +42,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
 #sizes select{margin:0}
 #details article{max-height:95svh;overflow:auto}
 @media(max-width:700px){.commerce .product{grid-template-columns:100%}.product img{max-height:36svh}#details article{max-height:none}.stage{flex-shrink:0}#details .sticky{overflow:auto}}
+
+#details #sizes{display:flex;flex-wrap:wrap;gap:8px}
+#details #sizes button{flex:1 1 132px;padding:12px 4px;font-size:12px;letter-spacing:.02em;white-space:normal;line-height:1.4;height:auto}
+#details #sizes button:disabled{color:inherit;opacity:.86;cursor:default;text-decoration:none}

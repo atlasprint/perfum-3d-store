@@ -14,11 +14,32 @@
 <small>{{ s.subtitle | escape }}</small>
 <h2>{{ s.title | escape }}</h2>
 <div class="ring"><div class="ellipse"></div>
-{% for block in section.blocks %}
-{% assign b = block.settings %}{% assign p = b.product %}
-<button class="scent" {{ block.shopify_attributes }} data-name="{{ p.title | default: b.name | default: "Extrait" | escape }}" data-notes="{{ b.notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | escape }}" data-tint="{{ b.tint }}" aria-label="{{ p.title | default: b.name | default: "Extrait" | escape }}">
-<img loading="eager" decoding="sync" draggable="false" alt="" src="{% if b.cutout %}{{ b.cutout | image_url: width: 900 }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 900 }}{% else %}{{ 'flacon.webp' | asset_url }}{% endif %}" {% unless b.cutout or p.featured_image %}style="filter:hue-rotate({{ b.hue }}deg)"{% endunless %}>
-<template>{% if p and p != blank %}{% render 'maison-options', item: p, unavailable: s.sold %}{% endif %}</template></button>
+{% assign catalog = s.orbit_collection | default: collections.all %}
+{% assign scents = catalog.products %}
+{% if s.orbit_collection == blank %}{% assign scents = scents | sort: 'created_at' %}{% endif %}
+{% assign types = 'perfume|perfumes|perfum|parfum|parfums|fragrance|fragrances|eau de parfum|eau de toilette|cologne|extrait de parfum' | split: '|' %}
+{% for p in scents limit: 50 %}
+  {% assign kind = p.type | strip | downcase %}
+  {% assign tags = p.tags | join: '|' | downcase | split: '|' %}
+  {% unless types contains kind or tags contains 'fragrance' or tags contains 'perfume' or p.category.id contains 'hb-3-2-8-' %}{% continue %}{% endunless %}
+  {% assign override = nil %}
+  {% for block in section.blocks %}
+    {% if block.settings.product.id == p.id %}
+      {% assign override = block %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+  {% assign b = override.settings %}
+  {% assign bottle = b.cutout | default: p.featured_image %}
+  {% assign story = p.description | split: '</p>' | first | strip_html | strip %}
+  {% assign notes = p.metafields.custom.fragrance_notes.value %}
+  {% if notes == blank and p.description contains 'Fragrance notes</strong>' %}
+    {% assign notes = p.description | split: 'Fragrance notes</strong>' | last | split: '</p>' | first | strip_html | strip %}
+  {% endif %}
+  <button class="scent" {{ override.shopify_attributes }} data-name="{{ p.title | escape }}" data-notes="{{ b.notes | default: notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | default: story | escape }}" data-tint="{{ b.tint | default: '#eee4cf' }}" aria-label="{{ p.title | escape }}">
+    <img loading="eager" decoding="sync" draggable="false" alt="{% unless bottle %}{{ p.title | escape }}{% endunless %}" {% if bottle %}src="{{ bottle | image_url: width: 900 }}"{% endif %}>
+    <template>{% render 'maison-options', item: p, unavailable: s.sold %}</template>
+  </button>
 {% endfor %}
 </div>
 <div class="controls"><button aria-label="Previous fragrance" id="prev">←</button><div aria-live="polite"><small id="number"></small><h3 id="selected"></h3></div><button aria-label="Next fragrance" id="next">→</button></div>
@@ -34,6 +55,12 @@
 {
   "name": "Maison fragrance studio",
   "settings": [
+    {
+      "type": "collection",
+      "id": "orbit_collection",
+      "label": "Orbit collection",
+      "info": "Leave empty to use all products. Only fragrances appear."
+    },
     {
       "id": "brand",
       "label": "Brand",
@@ -86,7 +113,7 @@
       "id": "location",
       "label": "Location",
       "type": "text",
-      "default": "46\u00b0 N\u3000 09\u00b0 E"
+      "default": "46° N　 09° E"
     },
     {
       "id": "cta",
@@ -340,7 +367,7 @@
   "blocks": [
     {
       "type": "fragrance",
-      "name": "Fragrance",
+      "name": "Fragrance override",
       "settings": [
         {
           "id": "product",
@@ -351,11 +378,6 @@
           "id": "cutout",
           "label": "Bottle cutout",
           "type": "image_picker"
-        },
-        {
-          "id": "name",
-          "label": "Sample title (unlinked only)",
-          "type": "text"
         },
         {
           "id": "copy",
@@ -372,15 +394,6 @@
           "label": "Background",
           "type": "color",
           "default": "#eee4cf"
-        },
-        {
-          "id": "hue",
-          "label": "Sample bottle hue",
-          "type": "range",
-          "default": 0,
-          "min": 0,
-          "max": 360,
-          "step": 5
         },
         {
           "id": "family",

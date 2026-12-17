@@ -3,6 +3,6 @@
     {% if v.featured_image %}data-image="{{ v.featured_image | image_url: width: 900 }}"{% endif %}
     {% if v.id == item.selected_or_first_available_variant.id %}selected{% endif %}
     {% unless v.available %}disabled{% endunless %}>
-    {{ v.title | escape }}{% unless v.available %} — {{ unavailable | escape }}{% endunless %}
+    {{ v.title | escape }}{% unless v.available %} ×{% endunless %}
   </option>
 {% endfor %}

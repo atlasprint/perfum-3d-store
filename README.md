@@ -2,13 +2,11 @@
 
 Shopify Online Store 2.0 theme for a fragrance collection.
 
-## Connect a fragrance
+## Automatic Orbit
 
-1. Open the unpublished theme in Customize. On Home page select Maison fragrance studio.
-2. Open a Fragrance block. Select the actual Shopify product in Shopify product. The product must be available to the Online Store in the buyer’s market.
-3. Put volume options such as 30 ml, 50 ml and 100 ml, their prices, pictures and stock in the Shopify product variants. Edit the fragrance notes, background and story in the block.
-4. Replace the sample artwork and copy before launch. Reorder blocks to choose the hero. The optional hero override affects only the lead image.
-5. Save and preview. Unlinked blocks are display samples with no order button or price. A connected product uses the Shopify title. Unavailable options are disabled.
+Activate a product on the Online Store and set its type to Perfume or tag it Fragrance. The homepage reads the first 50 visible products in the all-products collection and shows fragrances oldest first. For a larger catalog, pick a dedicated Orbit collection in Maison fragrance studio. Its collection order controls the hero and sequence. Changes apply on reload. Deleted products and empty override blocks create no slides.
+
+Set title, first description paragraph, featured bottle image, variant prices, stock and pictures in Products. Add notes with the custom.fragrance_notes text metafield. Optional Fragrance override blocks can change the cutout, story, tint, notes or family by product. The hero image override affects the first image only. Unavailable sizes display prices and remain disabled.
 
 ## Checkout
 

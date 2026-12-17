@@ -39,7 +39,7 @@ function setup(){
   const a=all[i],d=a.dataset
   $('.stage').style.setProperty('--tint',d.tint)
   $('#name').textContent=d.name;$('#index').textContent='Nº '+pad(i+1)+' / '+pad(n)
-  $('#notes').replaceChildren(...d.notes.split(/[·,|]/).map(note=>{
+  $('#notes').replaceChildren(...d.notes.split(/[·,|]/).filter(note=>note.trim()).map(note=>{
    const el=document.createElement('span');el.textContent=note.trim();return el
   }))
   if(d.family)$('#index').textContent+='　·　'+d.family
@@ -56,7 +56,8 @@ function setup(){
    if(!o||o.disabled||!/^\d+$/.test(o.value))return
    variant=o.value
    const photo=imgs[i]
-   photo.src=o.dataset.image||a.querySelector('img').src
+   const src=o.dataset.image||a.querySelector('img').getAttribute('src')
+   if(src)photo.src=src;else photo.removeAttribute('src')
    add.disabled=busy
    add.textContent=cfg.add+'　—　'+o.dataset.money
    for(const b of sizes.querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===variant)
@@ -64,7 +65,7 @@ function setup(){
   if(options.length>4||options.some(o=>o.textContent.trim().length>16)){
    const list=document.createElement('select')
    list.setAttribute('aria-label','Product options')
-   list.append(...options.map(o=>o.cloneNode(true)))
+   for(const o of options){const opt=o.cloneNode(true);opt.textContent=o.textContent.trim()+' · '+o.dataset.money;list.append(opt)}
    sizes.append(list)
    list.onchange=()=>select(list.selectedOptions[0])
    if(!list.selectedOptions[0]||list.selectedOptions[0].disabled)list.selectedIndex=options.findIndex(o=>!o.disabled)
@@ -72,7 +73,7 @@ function setup(){
   }else{
    for(const o of options){
     const b=document.createElement('button')
-    b.value=o.value;b.textContent=o.textContent.trim()
+    b.value=o.value;b.textContent=o.textContent.trim()+' · '+o.dataset.money
     b.disabled=o.disabled;b.onclick=()=>select(o);sizes.append(b)
    }
    select(options.find(o=>!o.disabled&&o.defaultSelected)||options.find(o=>!o.disabled))
