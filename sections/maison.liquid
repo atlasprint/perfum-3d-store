@@ -1,0 +1,387 @@
+{% assign s = section.settings %}
+<main data-smooth="{{ s.smooth }}" data-spin="{{ s.spin }}" data-fly="{{ s.fly }}" data-parallax="{{ s.parallax }}" data-interval="{{ s.interval }}" data-depth="{{ s.depth }}" data-blur="{{ s.blur }}" data-sold="{{ s.sold | escape }}" data-add="{{ s.add | escape }}" data-empty="{{ s.emptybag | escape }}" data-subtotal="{{ s.subtotal | escape }}" data-preview="{{ s.preview | escape }}" {% if s.hero_bottle %}data-cover="{{ s.hero_bottle | image_url: width: 1000 }}"{% endif %} data-motion="{{ s.motion }}" style="--nav:{{ s.nav_color }};--mob:{{ s.mobile_ink }};--foot:{{ s.footer_color }};--bsize:{{ s.bsize }}%;--focus:{{ s.focus }}%;--font:{{ s.font }};--paper:{{ s.paper }};--ink:{{ s.ink }};--hero:{{ s.hero_color }};--speed:{{ s.speed }};--logo:{{ s.width }}px">
+<section id="home">
+<picture>{% if s.mobile != blank and s.mobile %}<source media="(max-width:700px)" srcset="{{ s.mobile | image_url: width: 1000 }}">{% endif %}<img class="land" src="{% if s.land != blank and s.land %}{{ s.land | image_url: width: 2400 }}{% else %}{{ 'alps.webp' | asset_url }}{% endif %}" alt=""></picture>
+<nav><button id="menu"><span class="bars"></span><span>{{ s.menu | escape }}</span></button>
+<a class="brand" href="#home">{% if s.logo != blank and s.logo %}<img src="{{ s.logo | image_url: width: 720 }}" alt="{{ s.brand | escape }}">{% else %}{{ s.brand | escape }}{% endif %}</a>
+<button id="bag" aria-haspopup="dialog">{{ s.bag | escape }} (<span id="count">0</span>) <svg width="19" height="22" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h16l1 15H2Z M7 9V5a4 4 0 0 1 8 0v4"/></svg></button></nav>
+<div class="topline">{{ s.kicker | escape }}</div>
+<h1><span>{{ s.left | escape }}</span> <i>{{ s.right | escape }}</i></h1>
+<div class="still" aria-hidden="true"></div>
+<div class="base"><span id="edition"></span><a class="cta" href="#collection">{{ s.cta | escape }}　↓</a><span>{{ s.location | escape }}</span></div>
+</section>
+<section id="collection">
+<small>{{ s.subtitle | escape }}</small>
+<h2>{{ s.title | escape }}</h2>
+<div class="ring"><div class="ellipse"></div>
+{% for block in section.blocks %}
+{% assign b = block.settings %}{% assign p = b.product %}
+<button class="scent" {{ block.shopify_attributes }} data-name="{{ b.name | default: p.title | default: "Extrait" | escape }}" data-notes="{{ b.notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | escape }}" data-tint="{{ b.tint }}" aria-label="{{ b.name | default: p.title | default: "Extrait" | escape }}">
+<img draggable="false" alt="" src="{% if b.cutout %}{{ b.cutout | image_url: width: 900 }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 900 }}{% else %}{{ 'flacon.webp' | asset_url }}{% endif %}" {% unless b.cutout or p.featured_image %}style="filter:hue-rotate({{ b.hue }}deg)"{% endunless %}>
+<template>{% if p and p != blank %}{% for v in p.variants %}<option value="{{ v.id }}" data-price="{{ v.price }}" data-money="{{ v.price | money | escape }}" {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }}</option>{% endfor %}{% else %}{% for size in (1..3) %}<option data-price="{{ b.price | times: size | times: 100 }}">{% case size %}{% when 1 %}30{% when 2 %}50{% else %}100{% endcase %} ml</option>{% endfor %}{% endif %}</template></button>
+{% endfor %}
+</div>
+<div class="controls"><button aria-label="Previous fragrance" id="prev">←</button><div aria-live="polite"><small id="number"></small><h3 id="selected"></h3></div><button aria-label="Next fragrance" id="next">→</button></div>
+<a class="under" href="#details">{{ s.discover | escape }}　↘</a>
+</section>
+<section id="details"><div class="sticky"><div class="stage"></div><div class="progress"></div><article><small id="index"></small><h2 id="name"></h2><p id="copy"></p><div id="notes"></div><div id="sizes"></div><button id="add"></button></article></div></section>
+<footer><small>{{ s.footer | escape }}</small><a href="#home">{{ s.brand | escape }}</a><a href="#home">{{ s.back | escape }} ↑</a></footer>
+<dialog id="drawer" data-lenis-prevent><button class="close" aria-label="Close">×</button><div id="links"><a href="#home">{{ s.home | escape }}</a><a href="#collection">{{ s.title | escape }}</a><a href="#details">{{ s.fragrances | escape }}</a></div><div id="basket"><h3>{{ s.bagheading | escape }}</h3><div id="items"></div><p id="total"></p><a class="under" href="#collection">{{ s.explore | escape }}</a></div></dialog>
+</main>
+{% schema %}
+{
+  "name": "Maison fragrance studio",
+  "settings": [
+    {
+      "id": "brand",
+      "label": "Brand",
+      "type": "text",
+      "default": "MAISON 01"
+    },
+    {
+      "id": "logo",
+      "label": "Logo",
+      "type": "image_picker"
+    },
+    {
+      "id": "width",
+      "label": "Logo width",
+      "type": "range",
+      "default": 170,
+      "min": 80,
+      "max": 320,
+      "step": 5
+    },
+    {
+      "id": "land",
+      "label": "Landscape",
+      "type": "image_picker"
+    },
+    {
+      "id": "mobile",
+      "label": "Mobile landscape",
+      "type": "image_picker"
+    },
+    {
+      "id": "kicker",
+      "label": "Eyebrow",
+      "type": "text",
+      "default": "Botanical perfumery"
+    },
+    {
+      "id": "left",
+      "label": "Hero left",
+      "type": "text",
+      "default": "Alpine"
+    },
+    {
+      "id": "right",
+      "label": "Hero right",
+      "type": "text",
+      "default": "Extrait"
+    },
+    {
+      "id": "location",
+      "label": "Location",
+      "type": "text",
+      "default": "46\u00b0 N\u3000 09\u00b0 E"
+    },
+    {
+      "id": "cta",
+      "label": "Hero button",
+      "type": "text",
+      "default": "Explore collection"
+    },
+    {
+      "id": "subtitle",
+      "label": "Collection caption",
+      "type": "text",
+      "default": "The olfactory atlas"
+    },
+    {
+      "id": "title",
+      "label": "Collection title",
+      "type": "text",
+      "default": "The Collection"
+    },
+    {
+      "id": "discover",
+      "label": "Details link",
+      "type": "text",
+      "default": "Discover fragrance"
+    },
+    {
+      "id": "footer",
+      "label": "Footer caption",
+      "type": "text",
+      "default": "Extraits de parfum"
+    },
+    {
+      "id": "paper",
+      "label": "Paper",
+      "type": "color",
+      "default": "#faf8f2"
+    },
+    {
+      "id": "ink",
+      "label": "Ink",
+      "type": "color",
+      "default": "#23231d"
+    },
+    {
+      "id": "hero_color",
+      "label": "Hero text",
+      "type": "color",
+      "default": "#fffdf5"
+    },
+    {
+      "id": "motion",
+      "label": "Enable motion",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "speed",
+      "label": "Motion speed (%)",
+      "type": "range",
+      "default": 100,
+      "min": 50,
+      "max": 150,
+      "step": 10
+    },
+    {
+      "id": "hero_bottle",
+      "label": "Hero bottle override",
+      "type": "image_picker"
+    },
+    {
+      "id": "bsize",
+      "label": "Hero bottle scale (%)",
+      "type": "range",
+      "default": 100,
+      "min": 65,
+      "max": 115,
+      "step": 5
+    },
+    {
+      "id": "focus",
+      "label": "Mobile image position (%)",
+      "type": "range",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "step": 1
+    },
+    {
+      "id": "font",
+      "label": "Headline size (%)",
+      "type": "range",
+      "default": 100,
+      "min": 50,
+      "max": 110,
+      "step": 5
+    },
+    {
+      "id": "mobile_ink",
+      "label": "Mobile title",
+      "type": "color",
+      "default": "#23231d"
+    },
+    {
+      "id": "nav_color",
+      "label": "Navigation",
+      "type": "color",
+      "default": "#23231d"
+    },
+    {
+      "id": "footer_color",
+      "label": "Footer background",
+      "type": "color",
+      "default": "#23231d"
+    },
+    {
+      "id": "smooth",
+      "label": "Smooth scrolling",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "parallax",
+      "label": "Hero parallax",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "fly",
+      "label": "Animate bag",
+      "type": "checkbox",
+      "default": true
+    },
+    {
+      "id": "spin",
+      "label": "Auto-rotate collection",
+      "type": "checkbox",
+      "default": false
+    },
+    {
+      "id": "interval",
+      "label": "Rotation interval (seconds)",
+      "type": "range",
+      "default": 6,
+      "min": 3,
+      "max": 15,
+      "step": 1
+    },
+    {
+      "id": "depth",
+      "label": "Orbit depth (%)",
+      "type": "range",
+      "default": 100,
+      "min": 40,
+      "max": 110,
+      "step": 5
+    },
+    {
+      "id": "blur",
+      "label": "Background blur",
+      "type": "range",
+      "default": 4,
+      "min": 0,
+      "max": 9,
+      "step": 1
+    },
+    {
+      "id": "menu",
+      "label": "Menu label",
+      "type": "text",
+      "default": "Menu"
+    },
+    {
+      "id": "home",
+      "label": "Home link",
+      "type": "text",
+      "default": "Home"
+    },
+    {
+      "id": "fragrances",
+      "label": "Fragrance link",
+      "type": "text",
+      "default": "Fragrances"
+    },
+    {
+      "id": "bag",
+      "label": "Bag label",
+      "type": "text",
+      "default": "Bag"
+    },
+    {
+      "id": "bagheading",
+      "label": "Bag heading",
+      "type": "text",
+      "default": "Your bag"
+    },
+    {
+      "id": "emptybag",
+      "label": "Empty bag",
+      "type": "text",
+      "default": "Your bag is empty"
+    },
+    {
+      "id": "add",
+      "label": "Add button",
+      "type": "text",
+      "default": "Add to bag"
+    },
+    {
+      "id": "sold",
+      "label": "Sold out",
+      "type": "text",
+      "default": "Sold out"
+    },
+    {
+      "id": "back",
+      "label": "Return link",
+      "type": "text",
+      "default": "Back to top"
+    },
+    {
+      "id": "subtotal",
+      "label": "Subtotal label",
+      "type": "text",
+      "default": "Subtotal"
+    },
+    {
+      "id": "preview",
+      "label": "Preview label",
+      "type": "text",
+      "default": "Preview only"
+    },
+    {
+      "id": "explore",
+      "label": "Continue link",
+      "type": "text",
+      "default": "Explore collection"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "fragrance",
+      "name": "Fragrance",
+      "settings": [
+        {
+          "id": "product",
+          "label": "Shopify product",
+          "type": "product"
+        },
+        {
+          "id": "cutout",
+          "label": "Bottle cutout",
+          "type": "image_picker"
+        },
+        {
+          "id": "name",
+          "label": "Display title",
+          "type": "text"
+        },
+        {
+          "id": "copy",
+          "label": "Story",
+          "type": "textarea"
+        },
+        {
+          "id": "notes",
+          "label": "Notes",
+          "type": "text"
+        },
+        {
+          "id": "tint",
+          "label": "Background",
+          "type": "color",
+          "default": "#eee4cf"
+        },
+        {
+          "id": "hue",
+          "label": "Sample bottle hue",
+          "type": "range",
+          "default": 0,
+          "min": 0,
+          "max": 360,
+          "step": 5
+        },
+        {
+          "id": "family",
+          "label": "Fragrance family",
+          "type": "text"
+        },
+        {
+          "id": "price",
+          "label": "Preview base price",
+          "type": "number",
+          "default": 75
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12
+}
+{% endschema %}

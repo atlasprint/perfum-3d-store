@@ -1,0 +1,86 @@
+{
+  "sections": {
+    "studio": {
+      "type": "maison",
+      "blocks": {
+        "scent0": {
+          "type": "fragrance",
+          "settings": {
+            "name": "Soleil Blanc",
+            "notes": "Bergamot \u00b7 Neroli \u00b7 Amber",
+            "copy": "The first warmth of sunlight on wild citrus blossom. A soft amber trail lingers on the skin.",
+            "hue": 0,
+            "tint": "#ecdbb5",
+            "price": 75
+          }
+        },
+        "scent1": {
+          "type": "fragrance",
+          "settings": {
+            "name": "Rose des Neiges",
+            "notes": "Rose \u00b7 Rhubarb \u00b7 Musk",
+            "copy": "A cool rose opens in the morning mist, brightened by tart rhubarb and softened with white musk.",
+            "hue": 315,
+            "tint": "#f1d5ce",
+            "price": 80
+          }
+        },
+        "scent2": {
+          "type": "fragrance",
+          "settings": {
+            "name": "Bois Sauvage",
+            "notes": "Juniper \u00b7 Pine \u00b7 Cedar",
+            "copy": "A shaded path through a cedar grove. Crushed juniper berries leave a crisp, resinous trace.",
+            "hue": 65,
+            "tint": "#d5ddc8",
+            "price": 85
+          }
+        },
+        "scent3": {
+          "type": "fragrance",
+          "settings": {
+            "name": "Brume Bleue",
+            "notes": "Salt \u00b7 Sage \u00b7 Vetiver",
+            "copy": "Still water at dawn. A breath of salt and mountain sage settles into cool vetiver.",
+            "hue": 165,
+            "tint": "#d2e2e6",
+            "price": 90
+          }
+        },
+        "scent4": {
+          "type": "fragrance",
+          "settings": {
+            "name": "Iris Minuit",
+            "notes": "Iris \u00b7 Violet \u00b7 Sandalwood",
+            "copy": "Violet petals at dusk, folded into powdery iris and the milky warmth of sandalwood.",
+            "hue": 235,
+            "tint": "#e2d7e8",
+            "price": 95
+          }
+        },
+        "scent5": {
+          "type": "fragrance",
+          "settings": {
+            "name": "Ambre Fum\u00e9",
+            "notes": "Saffron \u00b7 Amber \u00b7 Tonka",
+            "copy": "Saffron drifts through the last light of a wood fire. Tonka and amber linger after dark.",
+            "hue": 340,
+            "tint": "#e6c8ab",
+            "price": 100
+          }
+        }
+      },
+      "block_order": [
+        "scent0",
+        "scent1",
+        "scent2",
+        "scent3",
+        "scent4",
+        "scent5"
+      ]
+    }
+  },
+  "order": [
+    "studio"
+  ]
+}
