@@ -47,6 +47,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
 #details #sizes button{flex:1 1 132px;padding:12px 4px;font-size:12px;letter-spacing:.02em;white-space:normal;line-height:1.4;height:auto}
 #details #sizes button:disabled{color:inherit;opacity:.86;cursor:default;text-decoration:none}
 
+
 footer a img{display:block;width:min(72vw,900px);max-height:26svh;object-fit:contain;margin:auto}
 @media(max-width:700px),(max-aspect-ratio:9/10){
  .brand img{width:var(--logo-mobile,var(--logo))}
