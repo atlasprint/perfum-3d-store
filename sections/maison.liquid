@@ -16,15 +16,24 @@
 <div class="ring"><div class="ellipse"></div>
 {% for block in section.blocks %}
 {% assign b = block.settings %}{% assign p = b.product %}
+{% if p.id != blank %}
+  {%- capture atlas_kind -%}{%- render 'atlas-fragrance', entry: p -%}{%- endcapture -%}
+  {% unless atlas_kind == 'perfume' %}{% continue %}{% endunless %}
+{% endif %}
 <button class="scent" {{ block.shopify_attributes }} data-name="{{ p.title | default: b.name | default: "Extrait" | escape }}" data-notes="{{ b.notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | escape }}" data-tint="{{ b.tint }}" aria-label="{{ p.title | default: b.name | default: "Extrait" | escape }}">
 <img loading="eager" decoding="sync" draggable="false" alt="" src="{% if b.cutout %}{{ b.cutout | image_url: width: 900 }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 900 }}{% else %}{{ 'flacon.webp' | asset_url }}{% endif %}" {% unless b.cutout or p.featured_image %}style="filter:hue-rotate({{ b.hue }}deg)"{% endunless %}>
-<template>{% if p and p != blank %}{% render 'maison-options', item: p, unavailable: s.sold %}{% endif %}</template></button>
+<template>{% if p.variants != blank %}{% render 'maison-options', item: p, unavailable: s.sold %}{% else %}
+{% if b.preview_50 != blank and b.preview_100 != blank %}
+<option value="preview50" data-preview-money="${{ b.preview_50 | escape }} USD">50 ml</option>
+<option value="preview100" data-preview-money="${{ b.preview_100 | escape }} USD">100 ml</option>
+{% endif %}
+{% endif %}</template></button>
 {% endfor %}
 </div>
 <div class="controls"><button aria-label="Previous fragrance" id="prev">←</button><div aria-live="polite"><small id="number"></small><h3 id="selected"></h3></div><button aria-label="Next fragrance" id="next">→</button></div>
 <a class="under" href="#details">{{ s.discover | escape }}　↘</a>
 </section>
-<section id="details"><div class="sticky"><div class="stage"></div><div class="progress"></div><article><small id="index"></small><h2 id="name"></h2><p id="copy"></p><div id="notes"></div><div id="sizes"></div><button id="add" disabled></button><div id="buyError" role="alert"></div></article></div></section>
+<section id="details"><div class="sticky"><div class="stage"></div><div class="progress"></div><article><small id="index"></small><h2 id="name"></h2><p id="copy"></p><div id="notes"></div><div id="sizes"></div><p id="samplePrice" aria-live="polite" hidden></p><button id="add" disabled></button><div id="buyError" role="alert"></div></article></div></section>
 <footer><small>{{ s.footer | escape }}</small><a href="#home">{{ s.brand | escape }}</a><a href="#home">{{ s.back | escape }} ↑</a></footer>
 <dialog id="drawer" data-lenis-prevent><button class="close" aria-label="Close">×</button><div id="links"><a href="#home">{{ s.home | escape }}</a><a href="#collection">{{ s.title | escape }}</a><a href="#details">{{ s.fragrances | escape }}</a></div><div id="basket"><h3>{{ s.bagheading | escape }}</h3><div id="items"></div><div role="alert" id="bagError"></div><p id="total" aria-live="polite"></p>
 <form method="post" action="{{ routes.cart_url }}" id="payForm" hidden><button class="pay" type="submit" name="checkout">{{ s.checkout | escape }} →</button></form>
@@ -386,6 +395,18 @@
           "id": "family",
           "label": "Fragrance family",
           "type": "text"
+        },
+        {
+          "type": "number",
+          "id": "preview_50",
+          "label": "Preview 50 ml (USD)",
+          "info": "Only used for unpublished previews without a storefront product."
+        },
+        {
+          "type": "number",
+          "id": "preview_100",
+          "label": "Preview 100 ml (USD)",
+          "info": "Only used for unpublished previews without a storefront product."
         }
       ]
     }

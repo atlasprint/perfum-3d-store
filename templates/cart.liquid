@@ -1,7 +1,8 @@
 <main class="commerce">
   <header><a href="{{ routes.root_url }}">← Collection</a><span>Bag ({{ cart.item_count }})</span></header>
   <h2>Your bag</h2>
-  {% if cart.empty? %}<p>Your bag is empty</p>{% else %}
+  {%- capture conflict -%}{% render 'atlas-cart-conflict' %}{%- endcapture -%}
+{% if conflict != blank %}{{ conflict }}{% elsif cart.empty? %}<p>Your bag is empty</p>{% else %}
   <form action="{{ routes.cart_url }}" method="post" id="fullbag">
     {% for item in cart.items %}
     <div class="row">

@@ -1,0 +1,10 @@
+{%- for line in cart.items -%}
+  {%- capture atlas_kind -%}{%- render 'atlas-fragrance', entry: line.product -%}{%- endcapture -%}
+  {%- if atlas_kind != 'perfume' -%}
+    <div role="status" style="text-align:center;padding:3rem">
+      <p>This bag includes an item from another collection. Remove it to continue here.</p>
+      <a style="text-decoration:underline" href="{{ line.url_to_remove | escape }}">Remove unavailable item</a>
+    </div>
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

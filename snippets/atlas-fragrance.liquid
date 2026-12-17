@@ -1,0 +1,13 @@
+{%- liquid
+  assign kind = entry.type | default: entry.product_type | strip | downcase
+  assign name = entry.title | default: entry.text | default: entry.label | handleize | prepend: '-' | append: '-'
+  assign taxonomy = entry.category.id | split: '/' | last | append: '-'
+  assign fragrance_types = 'perfume|perfumes|perfum|parfum|parfums|fragrance|fragrances|eau de parfum|eau de toilette|cologne|extrait de parfum' | split: '|'
+  if fragrance_types contains kind or taxonomy contains 'hb-3-2-8-' or entry.handle == 'zaho-perfum' or entry.handle contains 'maison-01-'
+    echo 'perfume'
+  elsif kind == blank
+    if name contains '-perfum-' or name contains '-perfume-' or name contains '-parfum-' or name contains '-cologne-' or name contains '-fragrance-' or name contains '-perfumes-'
+      echo 'perfume'
+    endif
+  endif
+-%}

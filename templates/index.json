@@ -7,60 +7,65 @@
           "type": "fragrance",
           "settings": {
             "name": "Soleil Blanc",
-            "notes": "Bergamot \u00b7 Neroli \u00b7 Amber",
             "copy": "The first warmth of sunlight on wild citrus blossom. A soft amber trail lingers on the skin.",
+            "notes": "Bergamot · Neroli · Amber",
+            "tint": "#ecdbb5",
             "hue": 0,
-            "tint": "#ecdbb5"
+            "product": "maison-01-soleil-blanc",
+            "preview_50": 75,
+            "preview_100": 115
           }
         },
         "scent1": {
           "type": "fragrance",
           "settings": {
             "name": "Rose des Neiges",
-            "notes": "Rose \u00b7 Rhubarb \u00b7 Musk",
             "copy": "A cool rose opens in the morning mist, brightened by tart rhubarb and softened with white musk.",
+            "notes": "Rose · Rhubarb · Musk",
+            "tint": "#f1d5ce",
             "hue": 315,
-            "tint": "#f1d5ce"
+            "product": "maison-01-rose-des-neiges",
+            "preview_50": 80,
+            "preview_100": 125
           }
         },
         "scent2": {
           "type": "fragrance",
           "settings": {
             "name": "Bois Sauvage",
-            "notes": "Juniper \u00b7 Pine \u00b7 Cedar",
             "copy": "A shaded path through a cedar grove. Crushed juniper berries leave a crisp, resinous trace.",
+            "notes": "Juniper · Pine · Cedar",
+            "tint": "#d5ddc8",
             "hue": 65,
-            "tint": "#d5ddc8"
+            "product": "maison-01-bois-sauvage",
+            "preview_50": 85,
+            "preview_100": 135
           }
         },
         "scent3": {
           "type": "fragrance",
           "settings": {
             "name": "Brume Bleue",
-            "notes": "Salt \u00b7 Sage \u00b7 Vetiver",
             "copy": "Still water at dawn. A breath of salt and mountain sage settles into cool vetiver.",
+            "notes": "Salt · Sage · Vetiver",
+            "tint": "#d2e2e6",
             "hue": 165,
-            "tint": "#d2e2e6"
+            "product": "maison-01-brume-bleue",
+            "preview_50": 80,
+            "preview_100": 125
           }
         },
         "scent4": {
           "type": "fragrance",
           "settings": {
             "name": "Iris Minuit",
-            "notes": "Iris \u00b7 Violet \u00b7 Sandalwood",
             "copy": "Violet petals at dusk, folded into powdery iris and the milky warmth of sandalwood.",
+            "notes": "Iris · Violet · Sandalwood",
+            "tint": "#e2d7e8",
             "hue": 235,
-            "tint": "#e2d7e8"
-          }
-        },
-        "scent5": {
-          "type": "fragrance",
-          "settings": {
-            "name": "Ambre Fum\u00e9",
-            "notes": "Saffron \u00b7 Amber \u00b7 Tonka",
-            "copy": "Saffron drifts through the last light of a wood fire. Tonka and amber linger after dark.",
-            "hue": 340,
-            "tint": "#e6c8ab"
+            "product": "maison-01-iris-minuit",
+            "preview_50": 95,
+            "preview_100": 145
           }
         }
       },
@@ -69,9 +74,9 @@
         "scent1",
         "scent2",
         "scent3",
-        "scent4",
-        "scent5"
-      ]
+        "scent4"
+      ],
+      "settings": {}
     }
   },
   "order": [

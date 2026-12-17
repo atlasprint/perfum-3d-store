@@ -1,3 +1,22 @@
+{%- capture atlas_kind -%}{%- render 'atlas-fragrance', entry: product -%}{%- endcapture -%}
+{%- if request.page_type == 'product' and atlas_kind != 'perfume' -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Product unavailable</title>
+  {{ content_for_header }}
+</head>
+<body style="margin:0;background:#faf8f2;color:#23231d">
+  <main style="text-align:center;padding:30vh 5vw">
+    <h1 style="font:normal 2.4rem Georgia">Product unavailable</h1>
+    <a style="color:inherit" href="{{ routes.root_url }}">Return to the store</a>
+  </main>
+</body></html>
+{%- else -%}
 <!doctype html><html lang="{{ request.locale.iso_code }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ page_title | escape }}</title>{{ content_for_header }}
 <link rel="stylesheet" href="{{ 'maison.css' | asset_url }}">
 {% for file in (1..3) %}{% case file %}{% when 1 %}{% assign src = 'gsap.js' %}{% when 2 %}{% assign src = 'lenis.js' %}{% else %}{% assign src = 'maison.js' %}{% endcase %}<script defer src="{{ src | asset_url }}"></script>{% endfor %}</head><body>{{ content_for_layout }}</body></html>
+
+{%- endif -%}

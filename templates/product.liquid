@@ -1,3 +1,5 @@
+{%- capture atlas_kind -%}{%- render 'atlas-fragrance', entry: product -%}{%- endcapture -%}
+{% unless atlas_kind != 'perfume' %}
 {% assign choice = product.selected_or_first_available_variant %}
 {% assign photo = choice.featured_image | default: product.featured_image %}
 <main class="commerce">
@@ -31,3 +33,5 @@
  selectVariant()
 }
 </script>
+
+{% endunless %}

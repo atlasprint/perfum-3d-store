@@ -47,12 +47,23 @@ function setup(){
   $('#copy').textContent=d.copy
   const sizes=$('#sizes'), add=$('#add')
   sizes.replaceChildren()
+  const samplePrice=$('#samplePrice')
+  samplePrice.hidden=true
   $('#buyError').textContent=''
   const options=[...a.querySelector('template').content.querySelectorAll('option')]
   variant=null
   add.disabled=true
   add.textContent=options.length?cfg.sold:cfg.preview
   function select(o){
+   if(o?.dataset.previewMoney){
+    samplePrice.hidden=false
+    samplePrice.textContent=o.dataset.previewMoney
+    add.textContent=cfg.preview
+    add.disabled=true
+    variant=null
+    for(const b of sizes.querySelectorAll('button'))b.setAttribute('aria-pressed',b.value===o.value)
+    return
+   }
    if(!o||o.disabled||!/^\d+$/.test(o.value))return
    variant=o.value
    const photo=imgs[i]
@@ -172,6 +183,18 @@ function setup(){
   const money=amount=>format.format(amount/100)
   const items=$('#items')
   items.replaceChildren()
+  const conflict=cart.items.some(row=>{
+   const type=(row.product_type||'').trim().toLowerCase()
+   return !(/^(perfumes?|perfum|parfums?|fragrances?|eau de parfum|eau de toilette|cologne|extrait de parfum)$/.test(type)
+    || /^(zaho-perfum$|maison-01-)/.test(row.handle||'')
+    || (!type&&/\b(perfum|perfumes?|parfum|cologne|fragrance)\b/i.test(row.product_title)))
+  })
+  if(conflict){
+   ready=false;pay.hidden=true
+   $('#count').textContent=cart.item_count
+   $('#total').textContent='Your bag includes an item from another collection. Open View bag to review it before checkout.'
+   return
+  }
   for(const row of cart.items){
    const line=document.createElement('div'),label=document.createElement('span')
    line.dataset.id=row.variant_id
