@@ -1,5 +1,5 @@
 {% assign s = section.settings %}
-<main data-smooth="{{ s.smooth }}" data-spin="{{ s.spin }}" data-fly="{{ s.fly }}" data-parallax="{{ s.parallax }}" data-interval="{{ s.interval }}" data-depth="{{ s.depth }}" data-blur="{{ s.blur }}" data-sold="{{ s.sold | escape }}" data-add="{{ s.add | escape }}" data-empty="{{ s.emptybag | escape }}" data-subtotal="{{ s.subtotal | escape }}" data-preview="{{ s.preview | escape }}" {% if s.hero_bottle %}data-cover="{{ s.hero_bottle | image_url: width: 1000 }}"{% endif %} data-motion="{{ s.motion }}" style="--nav:{{ s.nav_color }};--mob:{{ s.mobile_ink }};--foot:{{ s.footer_color }};--bsize:{{ s.bsize }}%;--focus:{{ s.focus }}%;--font:{{ s.font }};--paper:{{ s.paper }};--ink:{{ s.ink }};--hero:{{ s.hero_color }};--speed:{{ s.speed }};--logo:{{ s.width }}px">
+<main data-smooth="{{ s.smooth }}" data-spin="{{ s.spin }}" data-fly="{{ s.fly }}" data-parallax="{{ s.parallax }}" data-interval="{{ s.interval }}" data-depth="{{ s.depth }}" data-blur="{{ s.blur }}" data-sold="{{ s.sold | escape }}" data-add="{{ s.add | escape }}" data-empty="{{ s.emptybag | escape }}" data-subtotal="{{ s.subtotal | escape }}" data-preview="{{ s.preview | escape }}" {% if s.hero_bottle %}data-cover="true"{% endif %} data-motion="{{ s.motion }}" style="--nav:{{ s.nav_color }};--mob:{{ s.mobile_ink }};--foot:{{ s.footer_color }};--bsize:{{ s.bsize }}%;--focus:{{ s.focus }}%;--font:{{ s.font }};--paper:{{ s.paper }};--ink:{{ s.ink }};--hero:{{ s.hero_color }};--speed:{{ s.speed }};--logo:{{ s.width }}px;--logo-mobile:{{ s.logo_mobile_width }}px;--base-desktop:{{ s.base_desktop }}%;--base-mobile:{{ s.base_mobile }}%;--size-mobile:{{ s.size_mobile }}%">
 <section id="home">
 <picture>{% if s.mobile != blank and s.mobile %}<source media="(max-width:700px)" srcset="{{ s.mobile | image_url: width: 1000 }}">{% endif %}<img class="land" src="{% if s.land != blank and s.land %}{{ s.land | image_url: width: 2400 }}{% else %}{{ 'alps.webp' | asset_url }}{% endif %}" alt=""></picture>
 <nav><button id="menu"><span class="bars"></span><span>{{ s.menu | escape }}</span></button>
@@ -7,7 +7,7 @@
 <button id="bag" aria-haspopup="dialog">{{ s.bag | escape }} (<span id="count">{{ cart.item_count | default: 0 }}</span>) <svg width="19" height="22" viewBox="0 0 22 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h16l1 15H2Z M7 9V5a4 4 0 0 1 8 0v4"/></svg></button></nav>
 <div class="topline">{{ s.kicker | escape }}</div>
 <h1><span>{{ s.left | escape }}</span> <i>{{ s.right | escape }}</i></h1>
-<div class="still" aria-hidden="true"></div>
+<div class="still" aria-hidden="true">{% if s.hero_bottle %}<img src="{{ s.hero_bottle | image_url: width: 1000 }}" alt="" fetchpriority="high">{% endif %}</div>
 <div class="base"><span id="edition"></span><a class="cta" href="#collection">{{ s.cta | escape }}　↓</a><span>{{ s.location | escape }}</span></div>
 </section>
 <section id="collection">
@@ -36,8 +36,8 @@
   {% if notes == blank and p.description contains 'Fragrance notes</strong>' %}
     {% assign notes = p.description | split: 'Fragrance notes</strong>' | last | split: '</p>' | first | strip_html | strip %}
   {% endif %}
-  <button class="scent" {{ override.shopify_attributes }} data-name="{{ p.title | escape }}" data-notes="{{ b.notes | default: notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | default: story | escape }}" data-tint="{{ b.tint | default: '#eee4cf' }}" aria-label="{{ p.title | escape }}">
-    <img loading="eager" decoding="sync" draggable="false" alt="{% unless bottle %}{{ p.title | escape }}{% endunless %}" {% if bottle %}src="{{ bottle | image_url: width: 900 }}"{% endif %}>
+  <button class="scent" {{ override.shopify_attributes }} data-name="{{ b.display_title | default: p.title | escape }}" data-notes="{{ b.notes | default: notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | default: story | escape }}" data-tint="{{ b.tint | default: '#eee4cf' }}" aria-label="{{ b.display_title | default: p.title | escape }}">
+    <img loading="eager" decoding="sync" draggable="false" alt="{% unless bottle %}{{ b.display_title | default: p.title | escape }}{% endunless %}" {% if bottle %}src="{{ bottle | image_url: width: 900 }}"{% endif %}>
     <template>{% render 'maison-options', item: p, unavailable: s.sold %}</template>
   </button>
 {% endfor %}
@@ -46,7 +46,7 @@
 <a class="under" href="#details">{{ s.discover | escape }}　↘</a>
 </section>
 <section id="details"><div class="sticky"><div class="stage"></div><div class="progress"></div><article><small id="index"></small><h2 id="name"></h2><p id="copy"></p><div id="notes"></div><div id="sizes"></div><button id="add" disabled></button><div id="buyError" role="alert"></div></article></div></section>
-<footer><small>{{ s.footer | escape }}</small><a href="#home">{{ s.brand | escape }}</a><a href="#home">{{ s.back | escape }} ↑</a></footer>
+<footer><small>{{ s.footer | escape }}</small><a href="#home">{% if s.footer_logo %}<img src="{{ s.footer_logo | image_url: width: 1440 }}" alt="{{ s.brand | escape }}">{% else %}{{ s.brand | escape }}{% endif %}</a><a href="#home">{{ s.back | escape }} ↑</a></footer>
 <dialog id="drawer" data-lenis-prevent><button class="close" aria-label="Close">×</button><div id="links"><a href="#home">{{ s.home | escape }}</a><a href="#collection">{{ s.title | escape }}</a><a href="#details">{{ s.fragrances | escape }}</a></div><div id="basket"><h3>{{ s.bagheading | escape }}</h3><div id="items"></div><div role="alert" id="bagError"></div><p id="total" aria-live="polite"></p>
 <form method="post" action="{{ routes.cart_url }}" id="payForm" hidden><button class="pay" type="submit" name="checkout">{{ s.checkout | escape }} →</button></form>
 <a class="under" href="{{ routes.cart_url }}">{{ s.viewbag | escape }}</a>　<a class="under" href="#collection">{{ s.explore | escape }}</a></div></dialog>
@@ -56,10 +56,18 @@
   "name": "Maison fragrance studio",
   "settings": [
     {
+      "type": "header",
+      "content": "Product source"
+    },
+    {
       "type": "collection",
       "id": "orbit_collection",
       "label": "Orbit collection",
       "info": "Leave empty to use all products. Only fragrances appear."
+    },
+    {
+      "type": "header",
+      "content": "Brand and logo"
     },
     {
       "id": "brand",
@@ -80,6 +88,20 @@
       "min": 80,
       "max": 320,
       "step": 5
+    },
+    {
+      "type": "range",
+      "id": "logo_mobile_width",
+      "label": "Mobile logo width",
+      "default": 140,
+      "min": 60,
+      "max": 240,
+      "step": 5,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Hero images and titles"
     },
     {
       "id": "land",
@@ -122,6 +144,10 @@
       "default": "Explore collection"
     },
     {
+      "type": "header",
+      "content": "Collection and footer"
+    },
+    {
       "id": "subtitle",
       "label": "Collection caption",
       "type": "text",
@@ -146,6 +172,15 @@
       "default": "Extraits de parfum"
     },
     {
+      "type": "image_picker",
+      "id": "footer_logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
       "id": "paper",
       "label": "Paper",
       "type": "color",
@@ -164,6 +199,10 @@
       "default": "#fffdf5"
     },
     {
+      "type": "header",
+      "content": "Animation"
+    },
+    {
       "id": "motion",
       "label": "Enable motion",
       "type": "checkbox",
@@ -179,13 +218,17 @@
       "step": 10
     },
     {
+      "type": "header",
+      "content": "Hero bottle and composition"
+    },
+    {
       "id": "hero_bottle",
       "label": "Hero bottle override",
       "type": "image_picker"
     },
     {
       "id": "bsize",
-      "label": "Hero bottle scale (%)",
+      "label": "Desktop bottle scale (%)",
       "type": "range",
       "default": 100,
       "min": 65,
@@ -193,8 +236,38 @@
       "step": 5
     },
     {
+      "type": "range",
+      "id": "size_mobile",
+      "label": "Mobile bottle scale",
+      "default": 100,
+      "min": 50,
+      "max": 130,
+      "step": 5,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "base_desktop",
+      "label": "Bottle base from bottom • desktop",
+      "default": 30,
+      "min": 5,
+      "max": 65,
+      "step": 1,
+      "unit": "%"
+    },
+    {
+      "type": "range",
+      "id": "base_mobile",
+      "label": "Bottle base from bottom • mobile",
+      "default": 30,
+      "min": 5,
+      "max": 65,
+      "step": 1,
+      "unit": "%"
+    },
+    {
       "id": "focus",
-      "label": "Mobile image position (%)",
+      "label": "Background horizontal focus (%)",
       "type": "range",
       "default": 50,
       "min": 0,
@@ -229,6 +302,10 @@
       "default": "#23231d"
     },
     {
+      "type": "header",
+      "content": "Scrolling and Orbit"
+    },
+    {
       "id": "smooth",
       "label": "Smooth scrolling",
       "type": "checkbox",
@@ -236,7 +313,7 @@
     },
     {
       "id": "parallax",
-      "label": "Hero parallax",
+      "label": "Fade hero title on scroll",
       "type": "checkbox",
       "default": true
     },
@@ -278,6 +355,10 @@
       "min": 0,
       "max": 9,
       "step": 1
+    },
+    {
+      "type": "header",
+      "content": "Menu, bag and buttons"
     },
     {
       "id": "menu",
@@ -373,6 +454,12 @@
           "id": "product",
           "label": "Shopify product",
           "type": "product"
+        },
+        {
+          "type": "text",
+          "id": "display_title",
+          "label": "Display title",
+          "info": "Leave blank to use the Shopify product title."
         },
         {
           "id": "cutout",

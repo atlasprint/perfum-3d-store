@@ -81,11 +81,9 @@ function setup(){
  }
  const imgs=all.map(x=>x.querySelector('img').cloneNode())
  $('.stage').replaceChildren(...imgs)
- const hero=imgs[0].cloneNode()
- if(cfg.cover){hero.src=cfg.cover;hero.removeAttribute('style')}
- $('.still').replaceChildren(hero)
+ if(!cfg.cover)$('.still').replaceChildren(imgs[0].cloneNode())
  $('#edition').textContent='Nº 01　/　'+all[0].dataset.name
- if(animate&&window.gsap)gsap.from('.still img, h1 span, h1 i',{y:25,opacity:0,duration:1.1/speed,stagger:.1,ease:'power3.out'})
+ if(animate&&window.gsap)gsap.from(root.querySelectorAll('h1 span, h1 i'),{y:25,opacity:0,duration:1.1/speed,stagger:.1,ease:'power3.out'})
  function choose(i){
   current=(i+n)%n
   const end=current+n*Math.round((rotor.value-current)/n)
@@ -122,10 +120,9 @@ function setup(){
     img.style.filter=(all[i].querySelector('img').style.filter||'')+' blur('+f*15+'px) drop-shadow(0 15px 12px #0002)'
    }
   })
-  if(animate&&cfg.parallax==='true'&&scrollY<innerHeight*1.3){
-   const amount=scrollY/innerHeight
-   $('.still').style.transform='translateY('+scrollY*.12+'px) scale('+(1+amount*.08)+')'
-   $('.land').style.transform='scale('+(1+amount*.075)+')'
+  // The landscape and bottle share the same fixed position inside the hero.
+  if(animate&&cfg.parallax==='true'){
+   const amount=Math.max(0,-$('#home').getBoundingClientRect().top)/$('#home').offsetHeight
    $('h1').style.opacity=Math.max(0,1-amount*1.9)
   }
  }
