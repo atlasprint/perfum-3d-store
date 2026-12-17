@@ -2,7 +2,11 @@
   "sections": {
     "studio": {
       "type": "maison",
-      "settings": {}
+      "settings": {
+        "logo": "shopify://shop_images/maison01-logo.webp",
+        "width": 210,
+        "logo_mobile_width": 150
+      }
     }
   },
   "order": [
