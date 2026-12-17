@@ -53,5 +53,3 @@ footer a img{display:block;width:min(72vw,900px);max-height:26svh;object-fit:con
  .still{bottom:var(--base-mobile,30%)}
  .still img{height:var(--size-mobile,var(--bsize))}
 }
-
-/* Maison01 sync check 1797529508929 */
