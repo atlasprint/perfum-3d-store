@@ -1,0 +1,3 @@
+{% paginate collection.products by 48 %}
+  {% render 'fragrance-list', entries: collection.products, pages: paginate %}
+{% endpaginate %}
