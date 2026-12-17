@@ -1,0 +1,33 @@
+{% assign choice = product.selected_or_first_available_variant %}
+{% assign photo = choice.featured_image | default: product.featured_image %}
+<main class="commerce">
+  <header><a href="{{ routes.root_url }}">← Collection</a><a href="{{ routes.cart_url }}">Bag ({{ cart.item_count }})</a></header>
+  <section class="product">
+    {% if photo %}<img id="photo" src="{{ photo | image_url: width: 900 }}" alt="{{ product.title | escape }}">{% endif %}
+    <div>
+      <h2>{{ product.title | escape }}</h2>
+      {% form 'product', product %}
+        {{ form.errors | default_errors }}
+        <label for="choice">{{ product.options | join: ' / ' | escape }}</label>
+        <select id="choice" name="id" required>{% render 'maison-options', item: product, unavailable: 'Sold out' %}</select>
+        <p id="price" aria-live="polite">{{ choice.price | money_with_currency }}</p>
+        <button class="pay" type="submit" {% unless product.available %}disabled{% endunless %}>{% if product.available %}Add to bag{% else %}Sold out{% endif %}</button>
+      {% endform %}
+    </div>
+  </section>
+</main>
+<script>
+{
+ const picker=document.getElementById('choice'),photo=document.getElementById('photo')
+ const fallback=photo?.src
+ function selectVariant(){
+  const o=picker.selectedOptions[0]
+  if(!o)return
+  document.getElementById('price').textContent=o.dataset.money
+  if(photo)photo.src=o.dataset.image||fallback
+  picker.form.querySelector('button').disabled=o.disabled
+ }
+ picker.addEventListener('change',selectVariant)
+ selectVariant()
+}
+</script>

@@ -1,0 +1,21 @@
+<main class="commerce">
+  <header><a href="{{ routes.root_url }}">← Collection</a><span>Bag ({{ cart.item_count }})</span></header>
+  <h2>Your bag</h2>
+  {% if cart.empty? %}<p>Your bag is empty</p>{% else %}
+  <form action="{{ routes.cart_url }}" method="post" id="fullbag">
+    {% for item in cart.items %}
+    <div class="row">
+      {% if item.image %}<img src="{{ item.image | image_url: width: 200 }}" alt="">{% endif %}
+      <div><a href="{{ item.url }}">{{ item.title | escape }}</a>
+        <p>{{ item.final_line_price | money_with_currency }}</p>
+        <label>Quantity <input type="number" min="0" name="updates[]" value="{{ item.quantity }}"></label>
+        <a href="{{ item.url_to_remove }}">Remove</a>
+      </div>
+    </div>
+    {% endfor %}
+    <button type="submit" name="update" class="under">Update bag</button>
+    <p>Subtotal　{{ cart.total_price | money_with_currency }}</p>
+    <button class="pay" type="submit" name="checkout">Checkout →</button>
+  </form>
+  {% endif %}
+</main>
