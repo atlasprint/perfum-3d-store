@@ -17,7 +17,7 @@
 {% for block in section.blocks %}
 {% assign b = block.settings %}{% assign p = b.product %}
 <button class="scent" {{ block.shopify_attributes }} data-name="{{ b.name | default: p.title | default: "Extrait" | escape }}" data-notes="{{ b.notes | escape }}" data-family="{{ b.family | escape }}" data-copy="{{ b.copy | escape }}" data-tint="{{ b.tint }}" aria-label="{{ b.name | default: p.title | default: "Extrait" | escape }}">
-<img draggable="false" alt="" src="{% if b.cutout %}{{ b.cutout | image_url: width: 900 }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 900 }}{% else %}{{ 'flacon.webp' | asset_url }}{% endif %}" {% unless b.cutout or p.featured_image %}style="filter:hue-rotate({{ b.hue }}deg)"{% endunless %}>
+<img loading="eager" decoding="sync" draggable="false" alt="" src="{% if b.cutout %}{{ b.cutout | image_url: width: 900 }}{% elsif p.featured_image %}{{ p.featured_image | image_url: width: 900 }}{% else %}{{ 'flacon.webp' | asset_url }}{% endif %}" {% unless b.cutout or p.featured_image %}style="filter:hue-rotate({{ b.hue }}deg)"{% endunless %}>
 <template>{% if p and p != blank %}{% for v in p.variants %}<option value="{{ v.id }}" data-price="{{ v.price }}" data-money="{{ v.price | money | escape }}" {% unless v.available %}disabled{% endunless %}>{{ v.title | escape }}</option>{% endfor %}{% else %}{% for size in (1..3) %}<option data-price="{{ b.price | times: size | times: 100 }}">{% case size %}{% when 1 %}30{% when 2 %}50{% else %}100{% endcase %} ml</option>{% endfor %}{% endif %}</template></button>
 {% endfor %}
 </div>

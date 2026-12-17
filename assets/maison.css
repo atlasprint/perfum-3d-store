@@ -16,7 +16,7 @@ h1>*{max-width:32vw;overflow-wrap:anywhere}
 #notes span+span:before{content:'·';margin:0 .8em}
 .progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--ink);transform-origin:left;opacity:.55}
 #drawer{overflow:auto;overscroll-behavior:contain}
-.scent{will-change:transform}
+.scent{overflow:visible;appearance:none}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
 @media(max-aspect-ratio:9/10),(max-width:700px){
  h1{color:var(--mob);font-size:calc(14vw*var(--font)/100)}
