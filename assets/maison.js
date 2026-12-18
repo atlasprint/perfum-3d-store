@@ -1,8 +1,11 @@
 (()=>{
-let destroy
-function setup(){
- destroy?.()
+let destroy,activeRoot
+function setup(event){
  const root=document.querySelector('main[data-motion]')
+ if(event && root===activeRoot && !event.target.contains(root))return
+ destroy?.()
+ destroy=undefined
+ activeRoot=root
  if(!root)return
  const $=s=>root.querySelector(s), all=[...root.querySelectorAll('.scent')], n=all.length
  if(!n){$('#collection').hidden=$('#details').hidden=true;$('.cta').hidden=true;$('#bag').hidden=true;$('#menu').hidden=true;return}
@@ -11,7 +14,8 @@ function setup(){
  const animate=root.dataset.motion==='true'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
  const speed=Number(getComputedStyle(root).getPropertyValue('--speed'))/100
  const len=animate&&cfg.smooth==="true"&&window.Lenis?new Lenis({autoRaf:true,lerp:.11}):null
- destroy=()=>{ctrl.abort();len?.destroy();clearInterval(timer);window.gsap?.killTweensOf(rotor)}
+ let frame=0,resizePending=false
+ destroy=()=>{cancelAnimationFrame(frame);ctrl.abort();len?.destroy();clearInterval(timer);window.gsap?.killTweensOf(rotor)}
  const dialog=$('#drawer'), pad=x=>String(x).padStart(2,'0')
  let busy=false,current=0,detail=-1,variant,timer,rotor={value:0},paused=false
  function draw(i){
@@ -95,8 +99,9 @@ function setup(){
  on($('#prev'),'click',()=>choose(current-1));on($('#next'),'click',()=>choose(current+1))
  if(cfg.spin==='true'&&n>1&&animate&&!window.Shopify?.designMode){
   timer=setInterval(()=>{
+   if(paused||dialog.open||document.hidden)return
    const rect=$('#collection').getBoundingClientRect()
-   if(!paused&&!dialog.open&&!document.hidden&&rect.top<innerHeight*.25&&rect.bottom>innerHeight*.75)choose(current+1)
+   if(rect.top<innerHeight*.25&&rect.bottom>innerHeight*.75)choose(current+1)
   },Number(cfg.interval)*1000)
  }
  for(const event of ['pointerdown','keydown','focusin'])on($('#collection'),event,()=>paused=true)
@@ -130,7 +135,21 @@ function setup(){
   $('#details').style.height=animate&&innerHeight>660?$('.sticky').offsetHeight*(1+.68*(n-1))+'px':'auto'
   draw(current);orbit(rotor.value);render();len?.resize()
  }
- on(window,'resize',layout);on(window,'scroll',render);layout()
+ function schedule(resize){
+  resizePending=resizePending||resize
+  if(frame)return
+  frame=requestAnimationFrame(()=>{
+   frame=0
+   if(ctrl.signal.aborted)return
+   const needsLayout=resizePending
+   resizePending=false
+   if(needsLayout)layout()
+   else render()
+  })
+ }
+ on(window,'resize',()=>schedule(true))
+ on(window,'scroll',()=>schedule(false))
+ layout()
  function go(hash){
   if(dialog.open){dialog.close();len?.start()}
   if(len)len.scrollTo($(hash),{duration:1.15/speed,force:true})
@@ -236,6 +255,10 @@ function setup(){
 }
 setup()
 document.addEventListener('shopify:section:load',setup)
-document.addEventListener('shopify:section:unload',()=>destroy?.())
+document.addEventListener('shopify:section:unload',event=>{
+ if(!activeRoot||!event.target.contains(activeRoot))return
+ destroy?.()
+ destroy=activeRoot=undefined
+})
 
 })();
