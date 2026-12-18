@@ -1,0 +1,27 @@
+name: Theme regression checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check assets/maison.js
+      - run: node tests/scroll.cjs
+      - name: Record validation status
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: echo "Check frame batching and Shopify editor cleanup — $RESULT" >> "$GITHUB_STEP_SUMMARY"
