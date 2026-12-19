@@ -93,7 +93,7 @@ function setup(event){
   const end=current+n*Math.round((rotor.value-current)/n)
   if(animate&&window.gsap)gsap.to(rotor,{value:end,duration:.86/speed,ease:'power2.inOut',overwrite:true,onUpdate:()=>orbit(rotor.value)})
   else orbit(rotor.value=end)
-  draw(current);show(current)
+  draw(current);show(current);renderedIndex=-1
   render()
  }
  on($('#prev'),'click',()=>choose(current-1));on($('#next'),'click',()=>choose(current+1))
@@ -111,20 +111,24 @@ function setup(event){
  on(window,'pointercancel',()=>x0=null)
  all.forEach((a,i)=>on(a,'click',e=>{if(suppress&&e.detail)return;if(current===i)go('#details');else choose(i)}))
  on($('#collection'),'keydown',e=>{if(e.key==='ArrowRight')choose(current+1);if(e.key==='ArrowLeft')choose(current-1)})
+ let renderedIndex=-1,renderedStep=-1
  function render(){
   const h=$('.sticky').offsetHeight,dist=$('#details').offsetHeight-h
   const t=dist>0?Math.min(n-1,Math.max(0,-$('#details').getBoundingClientRect().top/dist*(n-1))):0
   const active=(current+Math.round(t))%n
-  show(active);$('.progress').style.transform='scaleX('+((t+1)/n)+')'
-  imgs.forEach((img,i)=>{
-   const delta=(i-current+n)%n-t, f=Math.min(1,Math.abs(delta))
-   img.style.visibility=f===1?'hidden':'visible'
-   if(f<1){
-    img.style.opacity=1-f
-    img.style.transform='translateY('+delta*70+'%) scale('+(1-f*.25)+')'
-    img.style.filter=(all[i].querySelector('img').style.filter||'')+' blur('+f*15+'px) drop-shadow(0 15px 12px #0002)'
-   }
-  })
+  if(current!==renderedIndex||t!==renderedStep){
+   renderedIndex=current;renderedStep=t
+   show(active);$('.progress').style.transform='scaleX('+((t+1)/n)+')'
+   imgs.forEach((img,i)=>{
+    const delta=(i-current+n)%n-t, f=Math.min(1,Math.abs(delta))
+    img.style.visibility=f===1?'hidden':'visible'
+    if(f<1){
+     img.style.opacity=1-f
+     img.style.transform='translateY('+delta*70+'%) scale('+(1-f*.25)+')'
+     img.style.filter=(all[i].querySelector('img').style.filter||'')+' blur('+f*15+'px) drop-shadow(0 15px 12px #0002)'
+    }
+   })
+  }
   // The landscape and bottle share the same fixed position inside the hero.
   if(animate&&cfg.parallax==='true'){
    const amount=Math.max(0,-$('#home').getBoundingClientRect().top)/$('#home').offsetHeight
