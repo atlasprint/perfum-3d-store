@@ -20,6 +20,16 @@ jobs:
           node-version: 22
       - run: node --check assets/maison.js
       - run: node tests/scroll.cjs
+      - name: Check the cart form and theme archive
+        run: python3 tests/theme_preview.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theme-preview
+          path: |
+            theme-preview.zip
+            theme-preview.sha256
+          retention-days: 7
+          if-no-files-found: error
       - name: Record validation status
         if: always()
         env:
