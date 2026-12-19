@@ -35,9 +35,29 @@ with ZipFile(archive) as preview:
                 kind = section["type"]
                 assert f"sections/{kind}.liquid" in names, (name, kind)
     cart = "\n".join(read(p) for p in ["templates/cart.liquid"])
-    forms = re.findall(r"<form\b[^>]*>", cart, re.S)
-    assert any("routes.cart_url" in form and 'method="post"' in form for form in forms)
-    assert re.search(r'<button\b[^>]*name="checkout"', cart, re.S)
+    # Check the actual submit target, including the separate cart footer.
+    def connected(markup):
+        for attrs, body in re.findall(r"<form\b([^>]*)>(.*?)</form>", markup, re.S):
+            if "routes.cart_url" not in attrs or 'method="post"' not in attrs:
+                continue
+            if not re.search(r'<input\b[^>]*name="updates\[\]"', body):
+                continue
+            form_id = re.search(r'\bid="([^"]+)"', attrs)
+            for button in re.findall(r'<button\b[^>]*>', markup, re.S):
+                if 'name="checkout"' not in button or 'type="submit"' not in button:
+                    continue
+                target = re.search(r'\sform="([^"]*)"', button)
+                if target:
+                    if form_id and target[1] == form_id[1]:
+                        return True
+                elif button in body:
+                    return True
+        return False
+
+    assert connected(cart), "Checkout must submit the cart containing line quantities"
+    assert not connected(cart.replace('name="checkout"', 'name="update"'))
+    assert not connected(cart.replace('name="updates[]"', 'name="unused"'))
+    print("PASS cart submit target and quantity controls")
 
 digest = sha256(archive.read_bytes()).hexdigest()
 Path("theme-preview.sha256").write_text(f"{digest}  {archive.name}\n")
